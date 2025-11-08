@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Halaman Interaktif — 1 Butang</title>
+<style>
+  :root{
+    --radius:28px;
+    --shadow:0 12px 30px rgba(0,0,0,.18);
+    --accent:#c58c67;
+    --accent-hover:#e2867a;
+    --bg1:#0f0f12; --bg2:#1b1e24;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2))}
+  .frame{
+    max-width: min(100vw, 920px);
+    height: min(100vh, 540px);
+    margin: auto;
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+  }
+  .card{
+    position:relative;
+    width: min(820px, 92vw);
+    aspect-ratio: 16/9;
+    background: #ffffff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display:grid;
+    place-items:center;
+    padding: clamp(16px, 3vw, 28px);
+    isolation:isolate;
+  }
+  .title{
+    position:absolute; top:20px; left:24px; right:24px;
+    text-align:center; color:#0b0b0b; opacity:.9;
+    font-weight:600; letter-spacing:.2px;
+  }
+  .btn{
+    position:relative;
+    appearance:none;
+    border:0;
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-size: clamp(16px, 2.2vw, 20px);
+    font-weight: 600;
+    color:#1a1a1a;
+    background: linear-gradient(#ffe7c2,#ffeb99);
+    box-shadow: 0 8px 18px rgba(0,0,0,.12);
+    cursor:pointer;
+    transition: transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s;
+    overflow:hidden;
+  }
+  .btn:hover{ transform: translateY(-1px); box-shadow: 0 10px 22px rgba(0,0,0,.16); }
+  .btn:active{ transform: translateY(0); box-shadow: 0 6px 12px rgba(0,0,0,.18) inset; }
+  /* Ripple */
+  .btn .ripple{
+    position:absolute; inset:auto; border-radius:50%;
+    width:12px; height:12px; pointer-events:none; opacity:0;
+    background: radial-gradient(circle at center, rgba(0,0,0,.18), transparent 60%);
+    transform: translate(-50%,-50%) scale(1);
+    animation: ripple .55s ease-out forwards;
+  }
+  @keyframes ripple {
+    from { opacity:.28; transform: translate(-50%,-50%) scale(1); }
+    to   { opacity:0;   transform: translate(-50%,-50%) scale(22); }
+  }
+  /* Footer mini */
+  .hint{
+    position:absolute; bottom:14px; left:0; right:0;
+    text-align:center; font-size:12px; color:#666;
+  }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <section class="card" role="main" aria-labelledby="judul">
+      <h1 id="judul" class="title">Halaman Interaktif (1 Butang)</h1>
+
+      <!-- BUTANG TUNGGAL -->
+      <button id="actionBtn" class="btn" type="button" aria-label="Mula">
+        Mula
+      </button>
+
+      <p class="hint">Tip: Tukar URL destinasi dalam kod JS di bawah.</p>
+    </section>
+  </div>
+
+<script>
+  // === Konfigurasi: Tukar URL destinasi di sini ===
+  const DESTINATION_URL = "https://icymstudios.my/"; // <-- ganti ikut keperluan
+
+  const btn = document.getElementById('actionBtn');
+
+  // Ripple effect
+  btn.addEventListener('pointerdown', (e) => {
+    const r = document.createElement('span');
+    r.className = 'ripple';
+    const rect = btn.getBoundingClientRect();
+    r.style.left = (e.clientX - rect.left) + 'px';
+    r.style.top  = (e.clientY - rect.top)  + 'px';
+    btn.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+  });
+
+  // Aksi klik
+  btn.addEventListener('click', () => {
+    // Contoh interaktif cepat (optional): bunyi klik ringkas menggunakan Web Audio API
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(660, ctx.currentTime);
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      o.connect(g).connect(ctx.destination);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 0.15);
+      o.stop(ctx.currentTime + 0.16);
+    } catch(_) {}
+
+    // Navigasi ke URL destinasi
+    window.location.href = DESTINATION_URL;
+  });
+</script>
+</body>
+</html>
